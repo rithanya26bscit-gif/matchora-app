@@ -7,6 +7,7 @@ void main() {
     await tester.pumpWidget(const RainWaterApp());
     expect(find.text('RainWater'), findsOneWidget);
     expect(find.text('Calculate'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
     expect(find.text('Guide'), findsOneWidget);
   });
