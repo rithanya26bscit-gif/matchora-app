@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/conversation_message.dart';
 import '../services/english_coach_service.dart';
+import 'story_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key});
@@ -118,6 +119,15 @@ class _PracticeScreenState extends State<PracticeScreen> {
                       ),
                     ],
                   ),
+                ),
+                IconButton(
+                  tooltip: 'AI Story Generator',
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const StoryScreen()),
+                    );
+                  },
+                  icon: const Icon(Icons.auto_stories_outlined),
                 ),
                 IconButton(
                   tooltip: 'Restart conversation',
