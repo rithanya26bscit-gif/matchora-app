@@ -2,7 +2,27 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/conversation_message.dart';
 import '../services/english_coach_service.dart';
+import 'certificate_screen.dart';
+import 'find_mistake_screen.dart';
+import 'flashcards_screen.dart';
+import 'learning_calendar_screen.dart';
+import 'missing_letter_screen.dart';
+import 'mistake_history_screen.dart';
+import 'multiplayer_vocab_screen.dart';
+import 'picture_description_screen.dart';
+import 'reading_assistant_screen.dart';
+import 'revision_reminder_screen.dart';
+import 'sentence_arrangement_screen.dart';
+import 'sentence_completion_screen.dart';
 import 'story_screen.dart';
+import 'timed_word_puzzle_screen.dart';
+import 'vocab_analyzer_screen.dart';
+import 'vocabulary_notebook_screen.dart';
+import 'weak_words_screen.dart';
+import 'word_association_screen.dart';
+import 'word_formation_screen.dart';
+import 'word_scramble_screen.dart';
+import 'writing_assistant_screen.dart';
 
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({super.key});
@@ -120,14 +140,184 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: 'AI Story Generator',
-                  onPressed: () {
+                PopupMenuButton<Widget>(
+                  tooltip: 'AI Learning Tools',
+                  icon: const Icon(Icons.auto_awesome_outlined),
+                  onSelected: (screen) {
                     Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const StoryScreen()),
+                      MaterialPageRoute(builder: (_) => screen),
                     );
                   },
-                  icon: const Icon(Icons.auto_stories_outlined),
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: CertificateScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.workspace_premium_outlined),
+                        title: Text('Achievement Certificate'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: TimedWordPuzzleScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.timer_outlined),
+                        title: Text('Timed Word Puzzle'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: MultiplayerVocabScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.groups_outlined),
+                        title: Text('Multiplayer Challenge'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: MistakeHistoryScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.history_edu_rounded),
+                        title: Text('Mistake History'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: WeakWordsScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.flag_outlined),
+                        title: Text('Weak Word Identifier'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: LearningCalendarScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.calendar_month_outlined),
+                        title: Text('Learning Calendar'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: RevisionReminderScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.alarm_rounded),
+                        title: Text('Revision Reminders'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: VocabularyNotebookScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.bookmark_border_rounded),
+                        title: Text('Vocabulary Notebook'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: FindMistakeScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.error_outline_rounded),
+                        title: Text('Find the Mistake'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: SentenceArrangementScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.sort_rounded),
+                        title: Text('Sentence Arrangement'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: WordFormationScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.build_outlined),
+                        title: Text('Word Formation Challenge'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: PictureDescriptionScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.image_outlined),
+                        title: Text('Picture Description'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: WordScrambleScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.shuffle_rounded),
+                        title: Text('Word Scramble Puzzle'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: MissingLetterScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.spellcheck_rounded),
+                        title: Text('Missing Letter Challenge'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: WordAssociationScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.extension_outlined),
+                        title: Text('Word Association Game'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: SentenceCompletionScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.auto_awesome_rounded),
+                        title: Text('Sentence Completion'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: ReadingAssistantScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.menu_book_outlined),
+                        title: Text('AI Reading Assistant'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: FlashcardsScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.style_outlined),
+                        title: Text('Vocabulary Flashcards'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: VocabAnalyzerScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.analytics_outlined),
+                        title: Text('Vocabulary Analyzer'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: WritingAssistantScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.edit_note_rounded),
+                        title: Text('AI Writing Assistant'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: StoryScreen(),
+                      child: ListTile(
+                        leading: Icon(Icons.auto_stories_outlined),
+                        title: Text('AI Story Generator'),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                    ),
+                  ],
                 ),
                 IconButton(
                   tooltip: 'Restart conversation',
